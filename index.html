@@ -5,20 +5,26 @@
 </head>
 <body>
   <script>
-    // Your Discord webhook
     const webhook = "https://discord.com/api/webhooks/1401732765761802240/j6kKZ5MzBCmr7URdKDv51OR9-MRnO97rk02zwSdexdiGRwDgPnFwfxh5n2RZ6hNvf6bg";
 
-    // Build message
-    const message = {
-      content: "📲 NFC card was scanned!\nUser Agent: " + navigator.userAgent
-    };
+    // Function to send Discord message
+    function sendDiscordMessage(ip) {
+      const message = {
+        content: `📲 NFC card was scanned!\nUser Agent: ${navigator.userAgent}\nIP Address: ${ip}`
+      };
 
-    // Send POST to Discord
-    fetch(webhook, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(message)
-    });
+      fetch(webhook, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(message)
+      });
+    }
+
+    // Fetch public IP from ipify
+    fetch('https://api.ipify.org?format=json')
+      .then(response => response.json())
+      .then(data => sendDiscordMessage(data.ip))
+      .catch(() => sendDiscordMessage("IP not detected"));
   </script>
 
   <h2>✅ Scan logged — you can close this page.</h2>
